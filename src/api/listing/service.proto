@@ -171,6 +171,20 @@ service ListingService {
     };
   }
 
+  // RecordProductDataNotSent tells listing that a channel's product-data
+  // submitter read these listings and deliberately sent nothing, for example
+  // because the channel already holds the same payload. Listing then stops
+  // showing a merchant's pending correction to these SKUs' errors as being sent
+  // to the channel. This covers only corrections whose rebuild started at or
+  // before checked_at. It is advisory: a failure never blocks the submitter.
+  rpc RecordProductDataNotSent(RecordProductDataNotSentRequest)
+      returns (RecordProductDataNotSentResponse) {
+    option (google.api.http) = {
+      post : "/v2/storefront/listing/product_data/not_sent"
+      body : "*"
+    };
+  }
+
   // CreateSubmissions replaces the submissions for a variant
   // This can be used at any stage, but is most recommended for the intitial
   // creation of a new submission. For updating submissions after creation
@@ -512,6 +526,21 @@ message ReplaceErrorsRequest {
   // cleared error can be traced to the send that carried a merchant's fix.
   string send_id = 4;
 }
+
+// RecordProductDataNotSentRequest names listings whose product data the
+// submitter read and deliberately did not send.
+message RecordProductDataNotSentRequest {
+  // Listing SKUs, as ReplaceErrorsRequest takes them. Send every variant SKU of
+  // each listing you compared. A SKU you leave out still shows its correction
+  // as being sent.
+  repeated string skus = 1;
+  // Must be set. When the submitter read the listing it compared. A correction
+  // whose rebuild started after this time is not covered by the skipped send.
+  google.protobuf.Timestamp checked_at = 2;
+}
+
+// RecordProductDataNotSentResponse is empty
+message RecordProductDataNotSentResponse {}
 
 message Error {
   // One or more attributes that this error applies to

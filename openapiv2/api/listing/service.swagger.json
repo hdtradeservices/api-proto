@@ -155,6 +155,40 @@
         ]
       }
     },
+    "/v2/storefront/listing/product_data/not_sent": {
+      "post": {
+        "summary": "RecordProductDataNotSent tells listing that a channel's product-data\nsubmitter read these listings and deliberately sent nothing, for example\nbecause the channel already holds the same payload. Listing then stops\nshowing a merchant's pending correction to these SKUs' errors as being sent\nto the channel. This covers only corrections whose rebuild started at or\nbefore checked_at. It is advisory: a failure never blocks the submitter.",
+        "operationId": "ListingService_RecordProductDataNotSent",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/listing_apiRecordProductDataNotSentResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": "RecordProductDataNotSentRequest names listings whose product data the\nsubmitter read and deliberately did not send.",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/listing_apiRecordProductDataNotSentRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Listings Service"
+        ]
+      }
+    },
     "/v2/storefront/listing/product_data/updated": {
       "get": {
         "summary": "ListUpdateListings will return any listing that:",
@@ -1542,6 +1576,28 @@
         }
       },
       "description": "PivotOptionValue is one value of a PivotOption."
+    },
+    "listing_apiRecordProductDataNotSentRequest": {
+      "type": "object",
+      "properties": {
+        "skus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Listing SKUs, as ReplaceErrorsRequest takes them. Send every variant SKU of\neach listing you compared. A SKU you leave out still shows its correction\nas being sent."
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Must be set. When the submitter read the listing it compared. A correction\nwhose rebuild started after this time is not covered by the skipped send."
+        }
+      },
+      "description": "RecordProductDataNotSentRequest names listings whose product data the\nsubmitter read and deliberately did not send."
+    },
+    "listing_apiRecordProductDataNotSentResponse": {
+      "type": "object",
+      "title": "RecordProductDataNotSentResponse is empty"
     },
     "listing_apiReplaceErrorsResponse": {
       "type": "object",

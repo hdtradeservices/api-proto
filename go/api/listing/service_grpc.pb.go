@@ -87,6 +87,13 @@ type ListingServiceClient interface {
 	UpdateChannelListingID(ctx context.Context, in *UpdateChannelListingIDRequest, opts ...grpc.CallOption) (*UpdateChannelListingIDResponse, error)
 	// ReplaceErrors replaces the errors for a variant
 	ReplaceErrors(ctx context.Context, in *ReplaceErrorsRequest, opts ...grpc.CallOption) (*ReplaceErrorsResponse, error)
+	// RecordProductDataNotSent tells listing that a channel's product-data
+	// submitter read these listings and deliberately sent nothing, for example
+	// because the channel already holds the same payload. Listing then stops
+	// showing a merchant's pending correction to these SKUs' errors as being sent
+	// to the channel. This covers only corrections whose rebuild started at or
+	// before checked_at. It is advisory: a failure never blocks the submitter.
+	RecordProductDataNotSent(ctx context.Context, in *RecordProductDataNotSentRequest, opts ...grpc.CallOption) (*RecordProductDataNotSentResponse, error)
 	// CreateSubmissions replaces the submissions for a variant
 	// This can be used at any stage, but is most recommended for the intitial
 	// creation of a new submission. For updating submissions after creation
@@ -244,6 +251,15 @@ func (c *listingServiceClient) ReplaceErrors(ctx context.Context, in *ReplaceErr
 	return out, nil
 }
 
+func (c *listingServiceClient) RecordProductDataNotSent(ctx context.Context, in *RecordProductDataNotSentRequest, opts ...grpc.CallOption) (*RecordProductDataNotSentResponse, error) {
+	out := new(RecordProductDataNotSentResponse)
+	err := c.cc.Invoke(ctx, "/listing_api.ListingService/RecordProductDataNotSent", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *listingServiceClient) CreateSubmissions(ctx context.Context, in *CreateSubmissionsRequest, opts ...grpc.CallOption) (*CreateSubmissionsResponse, error) {
 	out := new(CreateSubmissionsResponse)
 	err := c.cc.Invoke(ctx, "/listing_api.ListingService/CreateSubmissions", in, out, opts...)
@@ -389,6 +405,13 @@ type ListingServiceServer interface {
 	UpdateChannelListingID(context.Context, *UpdateChannelListingIDRequest) (*UpdateChannelListingIDResponse, error)
 	// ReplaceErrors replaces the errors for a variant
 	ReplaceErrors(context.Context, *ReplaceErrorsRequest) (*ReplaceErrorsResponse, error)
+	// RecordProductDataNotSent tells listing that a channel's product-data
+	// submitter read these listings and deliberately sent nothing, for example
+	// because the channel already holds the same payload. Listing then stops
+	// showing a merchant's pending correction to these SKUs' errors as being sent
+	// to the channel. This covers only corrections whose rebuild started at or
+	// before checked_at. It is advisory: a failure never blocks the submitter.
+	RecordProductDataNotSent(context.Context, *RecordProductDataNotSentRequest) (*RecordProductDataNotSentResponse, error)
 	// CreateSubmissions replaces the submissions for a variant
 	// This can be used at any stage, but is most recommended for the intitial
 	// creation of a new submission. For updating submissions after creation
@@ -463,6 +486,9 @@ func (UnimplementedListingServiceServer) UpdateChannelListingID(context.Context,
 }
 func (UnimplementedListingServiceServer) ReplaceErrors(context.Context, *ReplaceErrorsRequest) (*ReplaceErrorsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ReplaceErrors not implemented")
+}
+func (UnimplementedListingServiceServer) RecordProductDataNotSent(context.Context, *RecordProductDataNotSentRequest) (*RecordProductDataNotSentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RecordProductDataNotSent not implemented")
 }
 func (UnimplementedListingServiceServer) CreateSubmissions(context.Context, *CreateSubmissionsRequest) (*CreateSubmissionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateSubmissions not implemented")
@@ -734,6 +760,24 @@ func _ListingService_ReplaceErrors_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ListingService_RecordProductDataNotSent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecordProductDataNotSentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ListingServiceServer).RecordProductDataNotSent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/listing_api.ListingService/RecordProductDataNotSent",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ListingServiceServer).RecordProductDataNotSent(ctx, req.(*RecordProductDataNotSentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ListingService_CreateSubmissions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateSubmissionsRequest)
 	if err := dec(in); err != nil {
@@ -936,6 +980,10 @@ var ListingService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReplaceErrors",
 			Handler:    _ListingService_ReplaceErrors_Handler,
+		},
+		{
+			MethodName: "RecordProductDataNotSent",
+			Handler:    _ListingService_RecordProductDataNotSent_Handler,
 		},
 		{
 			MethodName: "CreateSubmissions",

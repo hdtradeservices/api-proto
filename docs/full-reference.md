@@ -61,6 +61,8 @@
     - [ListSinceRequest](#listing_api-ListSinceRequest)
     - [ListSkusResponse](#listing_api-ListSkusResponse)
     - [ListVariantsResponse](#listing_api-ListVariantsResponse)
+    - [RecordProductDataNotSentRequest](#listing_api-RecordProductDataNotSentRequest)
+    - [RecordProductDataNotSentResponse](#listing_api-RecordProductDataNotSentResponse)
     - [ReplaceErrorsRequest](#listing_api-ReplaceErrorsRequest)
     - [ReplaceErrorsResponse](#listing_api-ReplaceErrorsResponse)
     - [RequestIngestionRequest](#listing_api-RequestIngestionRequest)
@@ -1050,6 +1052,33 @@ ListVariantsResponse is the response object containing a list of Variants
 
 
 
+<a name="listing_api-RecordProductDataNotSentRequest"></a>
+
+### RecordProductDataNotSentRequest
+RecordProductDataNotSentRequest names listings whose product data the
+submitter read and deliberately did not send.
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| skus | [string](#string) | repeated | Listing SKUs, as ReplaceErrorsRequest takes them. Send every variant SKU of each listing you compared. A SKU you leave out still shows its correction as being sent. |
+| checked_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  | Must be set. When the submitter read the listing it compared. A correction whose rebuild started after this time is not covered by the skipped send. |
+
+
+
+
+
+
+<a name="listing_api-RecordProductDataNotSentResponse"></a>
+
+### RecordProductDataNotSentResponse
+RecordProductDataNotSentResponse is empty
+
+
+
+
+
+
 <a name="listing_api-ReplaceErrorsRequest"></a>
 
 ### ReplaceErrorsRequest
@@ -1408,6 +1437,7 @@ The response is capped server-side and carries no cursor: a level check needs no
 | UpdateStatus | [UpdateStatusRequest](#listing_api-UpdateStatusRequest) | [UpdateStatusResponse](#listing_api-UpdateStatusResponse) | UpdateStatus updates the status of a listing |
 | UpdateChannelListingID | [UpdateChannelListingIDRequest](#listing_api-UpdateChannelListingIDRequest) | [UpdateChannelListingIDResponse](#listing_api-UpdateChannelListingIDResponse) | UpdateChannelListingID updates the channel ID for the listing |
 | ReplaceErrors | [ReplaceErrorsRequest](#listing_api-ReplaceErrorsRequest) | [ReplaceErrorsResponse](#listing_api-ReplaceErrorsResponse) | ReplaceErrors replaces the errors for a variant |
+| RecordProductDataNotSent | [RecordProductDataNotSentRequest](#listing_api-RecordProductDataNotSentRequest) | [RecordProductDataNotSentResponse](#listing_api-RecordProductDataNotSentResponse) | RecordProductDataNotSent tells listing that a channel&#39;s product-data submitter read these listings and deliberately sent nothing, for example because the channel already holds the same payload. Listing then stops showing a merchant&#39;s pending correction to these SKUs&#39; errors as being sent to the channel. This covers only corrections whose rebuild started at or before checked_at. It is advisory: a failure never blocks the submitter. |
 | CreateSubmissions | [CreateSubmissionsRequest](#listing_api-CreateSubmissionsRequest) | [CreateSubmissionsResponse](#listing_api-CreateSubmissionsResponse) | CreateSubmissions replaces the submissions for a variant This can be used at any stage, but is most recommended for the intitial creation of a new submission. For updating submissions after creation see UpdateSubmission |
 | UpdateSubmission | [UpdateSubmissionRequest](#listing_api-UpdateSubmissionRequest) | [Submission](#listing_api-Submission) | UpdateSubmission is used to move a submission to another status this can be done when its actually submitted for ingestion and/or when the ingestion is complete. |
 | SetInventorySubmissionDetails | [SetInventorySubmissionDetailsRequest](#listing_api-SetInventorySubmissionDetailsRequest) | [SetInventorySubmissionDetailsResponse](#listing_api-SetInventorySubmissionDetailsResponse) | SetInventorySubmissionDetails is used to set the inventory details for a given submission |
