@@ -333,6 +333,7 @@ LATER: comment this more
 | pivot_options | [PivotOption](#listing_api-PivotOption) | repeated | The pivots this listing still varies by, as a storefront shows them to shoppers. Set for BigCommerce and Shopify only. Per ZEN-6639. |
 | split | [bool](#bool) |  | This listing is one of its Product Group&#39;s splits, the one that kept the unsplit listing&#39;s id included. Per ZEN-7092. |
 | metafields | [Metafield](#listing_api-Metafield) | repeated | Shopify metafield values, built from the storefront&#39;s metafield specs. Set for Shopify only. Per ZEN-6876. |
+| clashing_group_skus | [string](#string) | repeated | One SKU from each other multi-SKU listing on this storefront that publishes under this listing&#39;s sku, at most 5. Set on read by Get and GetBySKU. Non-empty means the channel sends no parent and links no variant to one. Per ZEN-11637. protolint:disable:next REPEATED_FIELD_NAMES_PLURALIZED |
 
 
 

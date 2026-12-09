@@ -110,6 +110,12 @@ message Listing {
     // Shopify metafield values, built from the storefront's metafield
     // specs. Set for Shopify only. Per ZEN-6876.
     repeated Metafield metafields = 13;
+    // One SKU from each other multi-SKU listing on this storefront that
+    // publishes under this listing's sku, at most 5. Set on read by Get and
+    // GetBySKU. Non-empty means the channel sends no parent and links no
+    // variant to one. Per ZEN-11637.
+    // protolint:disable:next REPEATED_FIELD_NAMES_PLURALIZED
+    repeated string clashing_group_skus = 14;
   }
 }
 
