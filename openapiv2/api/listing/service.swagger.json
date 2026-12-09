@@ -968,6 +968,13 @@
             "$ref": "#/definitions/listing_apiMetafield"
           },
           "description": "Shopify metafield values, built from the storefront's metafield\nspecs. Set for Shopify only. Per ZEN-6876."
+        },
+        "clashingGroupSkus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "One SKU from each other multi-SKU listing on this storefront that\npublishes under this listing's sku, at most 5. Set on read by Get and\nGetBySKU. Non-empty means the channel sends no parent and links no\nvariant to one. Per ZEN-11637.\nprotolint:disable:next REPEATED_FIELD_NAMES_PLURALIZED"
         }
       }
     },
