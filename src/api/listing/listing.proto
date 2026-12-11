@@ -52,6 +52,9 @@ message Variant {
     repeated Attribute attributes = 2;
     google.protobuf.Timestamp updated_at = 3;
     repeated ScheduledSale sales = 4;
+    // currency is the ISO 4217 code of the storefront's prices. Blank reads
+    // as USD.
+    string currency = 5;
     message ScheduledSale {
       double strike_through_price = 1;
       double sale_price = 2;

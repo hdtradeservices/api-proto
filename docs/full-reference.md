@@ -489,6 +489,7 @@ structured information about scheduled sales
 | attributes | [Attribute](#listing_api-Attribute) | repeated |  |
 | updated_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  |  |
 | sales | [Variant.Pricing.ScheduledSale](#listing_api-Variant-Pricing-ScheduledSale) | repeated |  |
+| currency | [string](#string) |  | currency is the ISO 4217 code of the storefront&#39;s prices. Blank reads as USD. |
 
 
 
