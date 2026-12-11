@@ -55,6 +55,9 @@ message Variant {
     // currency is the ISO 4217 code of the storefront's prices. Blank reads
     // as USD.
     string currency = 5;
+    // reprice marks a SKU whose latest pricing change on this storefront is
+    // an exchange-rate re-price. amazon sends these on a slower write lane.
+    bool reprice = 6;
     message ScheduledSale {
       double strike_through_price = 1;
       double sale_price = 2;

@@ -490,6 +490,7 @@ structured information about scheduled sales
 | updated_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  |  |
 | sales | [Variant.Pricing.ScheduledSale](#listing_api-Variant-Pricing-ScheduledSale) | repeated |  |
 | currency | [string](#string) |  | currency is the ISO 4217 code of the storefront&#39;s prices. Blank reads as USD. |
+| reprice | [bool](#bool) |  | reprice marks a SKU whose latest pricing change on this storefront is an exchange-rate re-price. amazon sends these on a slower write lane. |
 
 
 
