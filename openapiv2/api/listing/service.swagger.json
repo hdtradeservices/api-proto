@@ -1180,6 +1180,10 @@
             "type": "object",
             "$ref": "#/definitions/PricingScheduledSale"
           }
+        },
+        "currency": {
+          "type": "string",
+          "description": "currency is the ISO 4217 code of the storefront's prices. Blank reads\nas USD."
         }
       },
       "title": "Pricing is a container for a list of pricing attributes as well as\nstructured information about scheduled sales"
