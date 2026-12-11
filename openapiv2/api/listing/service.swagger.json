@@ -1184,6 +1184,10 @@
         "currency": {
           "type": "string",
           "description": "currency is the ISO 4217 code of the storefront's prices. Blank reads\nas USD."
+        },
+        "reprice": {
+          "type": "boolean",
+          "description": "reprice marks a SKU whose latest pricing change on this storefront is\nan exchange-rate re-price. amazon sends these on a slower write lane."
         }
       },
       "title": "Pricing is a container for a list of pricing attributes as well as\nstructured information about scheduled sales"
