@@ -2,6 +2,7 @@ syntax = "proto3";
 package listing_api;
 
 import "google/protobuf/timestamp.proto";
+import "google/type/date.proto";
 
 option go_package = "github.com/hdtradeservices/api-proto/go/api/listing";
 
@@ -35,6 +36,11 @@ message Variant {
     repeated WarehouseQuantity merchant_fulfillable_warehouse_quantities = 7;
     int64 storefront_fulfillable_quantity = 4;
     google.protobuf.Timestamp updated_at = 5;
+    // 6 held updated_externally_at, removed unreserved in 0c20d11: skip it.
+    // restock_quantity is the units Amazon may sell before they arrive.
+    int64 restock_quantity = 8;
+    // restock_date is the day they are due. Unset means no restock.
+    google.type.Date restock_date = 9;
   }
 
   // Attributes is a container for a list of attributes of a similar

@@ -454,6 +454,8 @@ Inventory contains information about the availability of this variant
 | merchant_fulfillable_warehouse_quantities | [Variant.Inventory.WarehouseQuantity](#listing_api-Variant-Inventory-WarehouseQuantity) | repeated |  |
 | storefront_fulfillable_quantity | [int64](#int64) |  |  |
 | updated_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  |  |
+| restock_quantity | [int64](#int64) |  | 6 held updated_externally_at, removed unreserved in 0c20d11: skip it. restock_quantity is the units Amazon may sell before they arrive. |
+| restock_date | [google.type.Date](#google-type-Date) |  | restock_date is the day they are due. Unset means no restock. |
 
 
 
