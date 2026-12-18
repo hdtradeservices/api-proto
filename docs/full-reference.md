@@ -19,6 +19,7 @@
     - [PivotOptionValue](#listing_api-PivotOptionValue)
     - [Variant](#listing_api-Variant)
     - [Variant.Attributes](#listing_api-Variant-Attributes)
+    - [Variant.Attributes.CatalogValuesEntry](#listing_api-Variant-Attributes-CatalogValuesEntry)
     - [Variant.Inventory](#listing_api-Variant-Inventory)
     - [Variant.Inventory.WarehouseQuantity](#listing_api-Variant-Inventory-WarehouseQuantity)
     - [Variant.Pricing](#listing_api-Variant-Pricing)
@@ -434,6 +435,23 @@ classification
 | enabled | [bool](#bool) |  |  |
 | attributes | [Attribute](#listing_api-Attribute) | repeated |  |
 | updated_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  |  |
+| catalog_values | [Variant.Attributes.CatalogValuesEntry](#listing_api-Variant-Attributes-CatalogValuesEntry) | repeated | Catalog input for each attribute whose sent value Zentail changed on the way out, keyed by attribute id. &#34;&#34; means the catalog was blank. No entry means Zentail recorded no change. That is not proof the sent value is the catalog&#39;s: listing does not compare overrides, attributes built from several catalog fields, or non-text values. A pivot whose value Zentail&#39;s value map refused has an entry and no attribute. |
+
+
+
+
+
+
+<a name="listing_api-Variant-Attributes-CatalogValuesEntry"></a>
+
+### Variant.Attributes.CatalogValuesEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [string](#string) |  |  |
 
 
 

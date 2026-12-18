@@ -1120,6 +1120,13 @@
         "updatedAt": {
           "type": "string",
           "format": "date-time"
+        },
+        "catalogValues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Catalog input for each attribute whose sent value Zentail changed on the\nway out, keyed by attribute id. \"\" means the catalog was blank. No entry\nmeans Zentail recorded no change. That is not proof the sent value is the\ncatalog's: listing does not compare overrides, attributes built from\nseveral catalog fields, or non-text values. A pivot whose value Zentail's\nvalue map refused has an entry and no attribute."
         }
       },
       "title": "Attributes is a container for a list of attributes of a similar\nclassification"
