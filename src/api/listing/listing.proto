@@ -232,4 +232,13 @@ message Attribute {
   string version_id = 8;
   google.protobuf.Timestamp updated_at = 9;
   google.protobuf.Timestamp submitted_at = 10;
+
+  // Source says where the value came from. Mirrors etp-proto's Attribute.Source.
+  enum Source {
+    SOURCE_UNSPECIFIED = 0;
+    SOURCE_MAPPED_FROM_CODEC = 1;
+    SOURCE_ATTRIBUTE_OVERRIDE = 2;
+    SOURCE_ATTRIBUTE_DEFAULT_VALUE = 3;
+  }
+  Source source = 11;
 }
