@@ -867,6 +867,17 @@
       },
       "title": "NumericWithUnits supports values like 1 lb"
     },
+    "AttributeSource": {
+      "type": "string",
+      "enum": [
+        "SOURCE_UNSPECIFIED",
+        "SOURCE_MAPPED_FROM_CODEC",
+        "SOURCE_ATTRIBUTE_OVERRIDE",
+        "SOURCE_ATTRIBUTE_DEFAULT_VALUE"
+      ],
+      "default": "SOURCE_UNSPECIFIED",
+      "description": "Source says where the value came from. Mirrors etp-proto's Attribute.Source."
+    },
     "ErrorSeverity": {
       "type": "string",
       "enum": [
@@ -1282,6 +1293,9 @@
         "submittedAt": {
           "type": "string",
           "format": "date-time"
+        },
+        "source": {
+          "$ref": "#/definitions/AttributeSource"
         }
       },
       "title": "Attribute has data that describes a Listing or a Listing's Variants"

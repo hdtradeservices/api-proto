@@ -26,6 +26,8 @@
     - [Variant.Pricing.ScheduledSale](#listing_api-Variant-Pricing-ScheduledSale)
     - [Variant.SettingsEntry](#listing_api-Variant-SettingsEntry)
   
+    - [Attribute.Source](#listing_api-Attribute-Source)
+  
 - [api/listing/sales_channel_service.proto](#api_listing_sales_channel_service-proto)
     - [DeleteConfigurationRequest](#listing_api-DeleteConfigurationRequest)
     - [DeleteConfigurationResponse](#listing_api-DeleteConfigurationResponse)
@@ -172,6 +174,7 @@ Attribute has data that describes a Listing or a Listing&#39;s Variants
 | version_id | [string](#string) |  |  |
 | updated_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  |  |
 | submitted_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  |  |
+| source | [Attribute.Source](#listing_api-Attribute-Source) |  |  |
 
 
 
@@ -551,6 +554,20 @@ structured information about scheduled sales
 
 
  
+
+
+<a name="listing_api-Attribute-Source"></a>
+
+### Attribute.Source
+Source says where the value came from. Mirrors etp-proto&#39;s Attribute.Source.
+
+| Name | Number | Description |
+| ---- | ------ | ----------- |
+| SOURCE_UNSPECIFIED | 0 |  |
+| SOURCE_MAPPED_FROM_CODEC | 1 |  |
+| SOURCE_ATTRIBUTE_OVERRIDE | 2 |  |
+| SOURCE_ATTRIBUTE_DEFAULT_VALUE | 3 |  |
+
 
  
 
