@@ -2177,8 +2177,9 @@ type Error struct {
 	Type         Error_Type     `protobuf:"varint,3,opt,name=type,proto3,enum=listing_api.Error_Type" json:"type,omitempty"`
 	// Message is required if Type is TYPE_OTHER or TYPE_TOO_MANY_VALUES
 	Message string `protobuf:"bytes,4,opt,name=message,proto3" json:"message,omitempty"`
-	// One plain sentence for the merchant: what is wrong and who fixes it.
-	// Optional. Message stays the channel's own text, unchanged. Mirrors
+	// One plain sentence for the merchant saying what is wrong. Optional. Don't
+	// say who is fixing it: listing adds that when it serves the error. When
+	// it is empty, listing shows message to the merchant. Mirrors
 	// error_sentence on etp-proto's AttributeError.
 	ErrorSentence string `protobuf:"bytes,5,opt,name=error_sentence,json=errorSentence,proto3" json:"error_sentence,omitempty"`
 }

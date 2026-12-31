@@ -566,8 +566,9 @@ message Error {
   Type type = 3;
   // Message is required if Type is TYPE_OTHER or TYPE_TOO_MANY_VALUES
   string message = 4;
-  // One plain sentence for the merchant: what is wrong and who fixes it.
-  // Optional. Message stays the channel's own text, unchanged. Mirrors
+  // One plain sentence for the merchant saying what is wrong. Optional. Don't
+  // say who is fixing it: listing adds that when it serves the error. When
+  // it is empty, listing shows message to the merchant. Mirrors
   // error_sentence on etp-proto's AttributeError.
   string error_sentence = 5;
 }

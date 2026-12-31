@@ -1423,7 +1423,7 @@
         },
         "errorSentence": {
           "type": "string",
-          "description": "One plain sentence for the merchant: what is wrong and who fixes it.\nOptional. Message stays the channel's own text, unchanged. Mirrors\nerror_sentence on etp-proto's AttributeError."
+          "description": "One plain sentence for the merchant saying what is wrong. Optional. Don't\nsay who is fixing it: listing adds that when it serves the error. When\nit is empty, listing shows message to the merchant. Mirrors\nerror_sentence on etp-proto's AttributeError."
         }
       }
     },
