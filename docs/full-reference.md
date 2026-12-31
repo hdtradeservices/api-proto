@@ -871,7 +871,7 @@ EndIngestionResponse is used to return the response of the EndIngestion
 | severity | [Error.Severity](#listing_api-Error-Severity) |  |  |
 | type | [Error.Type](#listing_api-Error-Type) |  |  |
 | message | [string](#string) |  | Message is required if Type is TYPE_OTHER or TYPE_TOO_MANY_VALUES |
-| error_sentence | [string](#string) |  | One plain sentence for the merchant: what is wrong and who fixes it. Optional. Message stays the channel&#39;s own text, unchanged. Mirrors error_sentence on etp-proto&#39;s AttributeError. |
+| error_sentence | [string](#string) |  | One plain sentence for the merchant saying what is wrong. Optional. Don&#39;t say who is fixing it: listing adds that when it serves the error. When it is empty, listing shows message to the merchant. Mirrors error_sentence on etp-proto&#39;s AttributeError. |
 
 
 
