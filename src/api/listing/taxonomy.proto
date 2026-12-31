@@ -105,6 +105,10 @@ message AttributeSpec {
   // of specific values that are recommended for this attribute.
   repeated string suggested_values = 15;
 
+  // Longest value the channel accepts, in characters. 0 means no limit.
+  // Unset means the caller did not send it.
+  optional int64 max_value_characters = 18;
+
   google.protobuf.Timestamp updated_at = 10;
   google.protobuf.Timestamp created_at = 11;
 }

@@ -445,6 +445,11 @@
           },
           "description": "suggested values is an array of values provided as an optional enumeration\nof specific values that are recommended for this attribute."
         },
+        "maxValueCharacters": {
+          "type": "string",
+          "format": "int64",
+          "description": "Longest value the channel accepts, in characters. 0 means no limit.\nUnset means the caller did not send it."
+        },
         "updatedAt": {
           "type": "string",
           "format": "date-time"

@@ -1614,6 +1614,7 @@ your channel.
 | examples | [string](#string) | repeated | Examples is a string containing examples of valid values for the attribute these are just for human consumption and are strings not neccessarily valid attribute values |
 | max_unique_items | [int64](#int64) |  | max unique items indicates the largest number of unique items that can be set for this attribute. |
 | suggested_values | [string](#string) | repeated | suggested values is an array of values provided as an optional enumeration of specific values that are recommended for this attribute. |
+| max_value_characters | [int64](#int64) | optional | Longest value the channel accepts, in characters. 0 means no limit. Unset means the caller did not send it. |
 | updated_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  |  |
 | created_at | [google.protobuf.Timestamp](#google-protobuf-Timestamp) |  |  |
 
