@@ -1420,6 +1420,10 @@
         "message": {
           "type": "string",
           "title": "Message is required if Type is TYPE_OTHER or TYPE_TOO_MANY_VALUES"
+        },
+        "errorSentence": {
+          "type": "string",
+          "description": "One plain sentence for the merchant: what is wrong and who fixes it.\nOptional. Message stays the channel's own text, unchanged. Mirrors\nerror_sentence on etp-proto's AttributeError."
         }
       }
     },
